@@ -486,7 +486,7 @@ def download_custom(request, city_slug, filename=None):
         for stop in Stop.objects.filter(location_type = Stop.STOP_PLATFORM, city=city):
             writer.writerow([
                 stop.code,
-                stop.parent_station.code,
+                stop.parent_station and stop.parent_station.code or '',
                 stop.platform_code,
                 stop.cardinal_direction,
                 stop.name,
