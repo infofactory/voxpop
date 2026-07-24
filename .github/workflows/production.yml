@@ -2,14 +2,14 @@ name: Butta su sul server!
 
 on:
   push:
-    branches: [main]
+    branches: [_main]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     environment:
-      name: ${{ github.ref_name == 'main' && 'production' }}
+      name: 'production'
 
     steps:
       - name: Executing remote command
