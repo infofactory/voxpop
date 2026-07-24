@@ -25,6 +25,7 @@ ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 INSTALLED_APPS = [
     "users",
     "stations",
+    "if_production_ready",
     "crispy_forms",
     "crispy_bootstrap5",
     "django.contrib.admin",
