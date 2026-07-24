@@ -47,7 +47,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
 ] + env.list("EXTRA_MIDDLEWARE", default=[])
 
-ROOT_URLCONF = "lisbona.urls"
+ROOT_URLCONF = "base.urls"
 
 TEMPLATES = [
     {
@@ -68,7 +68,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = "lisbona.wsgi.application"
+WSGI_APPLICATION = "base.wsgi.application"
 
 DATABASES = {
     "default": {
