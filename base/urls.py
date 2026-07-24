@@ -1,4 +1,4 @@
-"""lisbona URL Configuration
+"""base URL Configuration
 
 The `urlpatterns` list routes URLs to views. For more information please see:
     https://docs.djangoproject.com/en/4.1/topics/http/urls/
@@ -17,8 +17,10 @@ from django.contrib import admin
 from django.urls import path, include
 from stations import views
 from users import urls
+from if_production_ready import views as robots_views
 
 urlpatterns = [
+    path("robots.txt", robots_views.robots),
     path('admin/', admin.site.urls),
     path('', views.choose_city, name="home"),
 
