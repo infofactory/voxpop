@@ -11,6 +11,7 @@ dependencies = [
     "psycopg2-binary<3",
     "pillow<13",
     "sorl-thumbnail<14",
+    "gunicorn>=26.0.0",
 ]
 
 [dependency-groups]
