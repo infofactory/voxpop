@@ -1,0 +1,31 @@
+name: Butta su sul server!
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: ${{ github.ref_name == 'main' && 'production' }}
+
+    steps:
+      - name: Executing remote command
+        uses: appleboy/ssh-action@master
+        with:
+          HOST: ${{ secrets.HOST }}
+          PORT: ${{ secrets.PORT }}
+          USERNAME: ${{ secrets.USERNAME }}
+          KEY: ${{ secrets.SSHKEY }}
+          script: |
+            cd /home/${{ secrets.USERNAME }}/${{ secrets.PROJECT_DIR }}/
+            git reset --hard
+            git pull
+            . .venv/bin/activate
+            pip install -r requirements.txt
+            python manage.py migrate --no-input
+            python manage.py collectstatic --no-input
+            deactivate
+            sudo systemctl restart ${{secrets.SERVICE}}
