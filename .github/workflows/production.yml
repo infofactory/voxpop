@@ -2,7 +2,7 @@ name: Butta su sul server!
 
 on:
   push:
-    branches: [_main]
+    branches: [main]
 
 jobs:
   deploy:
