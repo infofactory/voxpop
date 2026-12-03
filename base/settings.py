@@ -17,7 +17,6 @@ SECRET_KEY = env("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env.bool("DEBUG")
-PRODUCTION_READY = env.bool("PRODUCTION_READY")
 
 # SECURITY WARNING: define the correct hosts in production!
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
@@ -25,7 +24,6 @@ ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 INSTALLED_APPS = [
     "users",
     "stations",
-    "if_production_ready",
     "crispy_forms",
     "crispy_bootstrap5",
     "django.contrib.admin",

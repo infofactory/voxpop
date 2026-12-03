@@ -9,13 +9,8 @@ from django.contrib.auth.decorators import login_required
 
 
 def choose_city(request):
-    from .forms import CityForm
-    form = CityForm(request.GET or None)
-    if request.GET and form.is_valid():
-        city = form.cleaned_data['city']
-        return redirect(reverse('stops_list', kwargs={'city': city.slug}))
-    context = {'form':form}
-    return render(request, 'stations/index.html', context)
+    cities = City.objects.order_by('name')
+    return render(request, 'stations/index.html', {'cities': cities})
 
 
 def index(request):

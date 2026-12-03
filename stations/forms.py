@@ -8,16 +8,6 @@ from crispy_forms.bootstrap import StrictButton
 from django.forms.widgets import HiddenInput
 
 
-class CityForm(forms.Form):
-    city = forms.ModelChoiceField(queryset=City.objects.all(), label="Choose your city", empty_label=None)
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.helper = FormHelper()
-        self.helper.form_method = 'GET'
-        self.helper.add_input(
-            Submit('go', 'Go', css_class='btn btn-success me-4'))
-
 class StopForm(ModelForm):
 
     def __init__(self, *args, **kwargs):

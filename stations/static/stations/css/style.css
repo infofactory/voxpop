@@ -282,6 +282,20 @@ thead:first-child{
     border-radius: 20px;
 }
 
+.city-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.city-list a {
+    color: var(--brand);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
 .login-btn {
     background-color: var(--second) !important;
     border-radius: 999999px;

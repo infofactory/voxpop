@@ -4,17 +4,12 @@ version = "0.1.0"
 description = "Voxpop stations management"
 requires-python = ">=3.12,<3.15"
 dependencies = [
-    "django<6.1",
-    "django-environ<0.13",
-    "django-crispy-forms<3",
-    "crispy-bootstrap5<2026",
+    "django",
+    "django-environ",
+    "django-crispy-forms",
+    "crispy-bootstrap5",
     "psycopg2-binary<3",
-    "pillow<13",
-    "sorl-thumbnail<14",
-    "gunicorn>=26.0.0",
-]
-
-[dependency-groups]
-dev = [
-    "ruff",
+    "pillow",
+    "sorl-thumbnail",
+    "gunicorn",
 ]
